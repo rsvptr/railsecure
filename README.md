@@ -3,12 +3,13 @@
   <h1>RailSecure</h1>
   <p><strong>A rail-focused cyber readiness platform for training, triage, response planning, and vulnerability review.</strong></p>
   <p><em>Built with Next.js, React, Tailwind CSS, the Claude API, and the NVD CVE API.</em></p>
+  <p><strong>Live at <a href="https://railsecure.vercel.app">railsecure.vercel.app</a></strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/Next.js-16.2-111111?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js badge" />
     <img src="https://img.shields.io/badge/React-19-1f2937?style=for-the-badge&logo=react&logoColor=61dafb" alt="React badge" />
     <img src="https://img.shields.io/badge/Claude-API-0f2b1d?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude API badge" />
-    <img src="https://img.shields.io/badge/Vercel-Ready-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel badge" />
+    <a href="https://railsecure.vercel.app"><img src="https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Deployed on Vercel badge" /></a>
   </p>
 </div>
 
@@ -55,7 +56,7 @@ Instead of switching between a phishing trainer, a playbook document, a vulnerab
 | Data sources | Claude API (Anthropic Messages API) and NVD CVE API 2.0 |
 | Storage | No database in the current build |
 | Password handling | Local-only generation and strength checking in the browser |
-| Deployment target | Vercel |
+| Deployment | Hosted on Vercel at [railsecure.vercel.app](https://railsecure.vercel.app) |
 
 ## What the Platform Covers
 
@@ -459,9 +460,9 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Deployment on Vercel
 
-RailSecure is structured to deploy cleanly on Vercel.
+The production build is deployed and hosted on Vercel at [railsecure.vercel.app](https://railsecure.vercel.app).
 
-### Basic deployment steps
+### Deploying your own instance
 
 1. Push the project to a Git repository.
 2. Import the project into Vercel.
