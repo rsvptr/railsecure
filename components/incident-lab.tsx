@@ -2,11 +2,55 @@
 
 import { useState } from "react";
 import { LoaderCircle, Radio } from "lucide-react";
+import { FollowUpPanel } from "@/components/follow-up-panel";
+import { ResultActions } from "@/components/result-actions";
 import { ShellCard } from "@/components/shell-card";
 import { StatusPill } from "@/components/status-pill";
 import { postJson } from "@/lib/client";
 import { scenarioCategories } from "@/lib/content";
 import type { Scenario, ScenarioReview } from "@/lib/schemas";
+
+function scenarioToMarkdown(scenario: Scenario) {
+  return [
+    `# ${scenario.title}`,
+    "",
+    `Category: ${scenario.category}`,
+    "",
+    scenario.situation,
+    "",
+    "## Affected systems",
+    ...scenario.affectedSystems.map((item) => `- ${item}`),
+    "",
+    "## Initial indicators",
+    ...scenario.initialIndicators.map((item) => `- ${item}`),
+    "",
+    "## Business impact",
+    ...scenario.businessImpact.map((item) => `- ${item}`),
+    "",
+    "## Your objective",
+    scenario.userObjective,
+  ].join("\n");
+}
+
+function reviewToMarkdown(review: ScenarioReview) {
+  return [
+    "# Incident response review",
+    "",
+    review.assessment,
+    "",
+    "## Strengths",
+    ...review.strengths.map((item) => `- ${item}`),
+    "",
+    "## Gaps",
+    ...review.gaps.map((item) => `- ${item}`),
+    "",
+    "## Recommended sequence",
+    ...review.recommendedSequence.map((item, index) => `${index + 1}. ${item}`),
+    "",
+    "## Reporting notes",
+    ...review.reportingNotes.map((item) => `- ${item}`),
+  ].join("\n");
+}
 
 export function IncidentLab() {
   const [category, setCategory] = useState<string>(scenarioCategories[0]);
@@ -156,6 +200,10 @@ export function IncidentLab() {
                   <span className="font-medium text-signal-bright">Your objective:</span>{" "}
                   {scenario.userObjective}
                 </div>
+                <ResultActions
+                  text={scenarioToMarkdown(scenario)}
+                  filename="incident-scenario"
+                />
               </div>
             </div>
           ) : null}
@@ -261,6 +309,12 @@ export function IncidentLab() {
                 ))}
               </ul>
             </div>
+            <ResultActions text={reviewToMarkdown(review)} filename="incident-review" />
+            <FollowUpPanel
+              content={reviewToMarkdown(review)}
+              contextLabel="Incident response trainer review"
+              filename="incident-review"
+            />
           </ShellCard>
         ) : null}
 

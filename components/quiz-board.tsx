@@ -79,7 +79,7 @@ export function QuizBoard() {
             <input
               type="range"
               min={2}
-              max={6}
+              max={12}
               value={count}
               onChange={(event) => {
                 setCount(Number(event.target.value));
@@ -88,7 +88,7 @@ export function QuizBoard() {
                 setSubmitted(false);
                 setError(null);
               }}
-              style={{ "--range-progress": `${((count - 2) / 4) * 100}%` } as CSSProperties}
+              style={{ "--range-progress": `${((count - 2) / 10) * 100}%` } as CSSProperties}
             />
           </label>
           <button type="button" className="button-primary" onClick={generateQuiz} disabled={isLoading}>
@@ -235,6 +235,17 @@ export function QuizBoard() {
                 Score my answers
               </button>
             )}
+            {submitted && quiz ? (
+              // Longer quizzes push the header pill off screen, so the result
+              // is repeated where the scoring action happened.
+              <p aria-live="polite" className="text-sm text-ink-soft">
+                You scored{" "}
+                <span className="tabular font-semibold text-ink">
+                  {score}/{quiz.questions.length}
+                </span>
+                . Review the explanations above, then run a fresh set.
+              </p>
+            ) : null}
             {!submitted && quiz && answeredCount < quiz.questions.length ? (
               <p className="text-sm text-ink-faint">
                 Answer the remaining {quiz.questions.length - answeredCount} to score the quiz.

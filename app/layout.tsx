@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
+import { MotionProvider } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -50,10 +51,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full">
+        <MotionProvider />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <div className="site-backdrop" aria-hidden />
+        <div className="site-backdrop" aria-hidden>
+          <span className="backdrop-scan" />
+        </div>
         <div className="relative flex min-h-dvh flex-col">
           <SiteHeader />
           <main id="main-content" className="flex-1">

@@ -502,7 +502,47 @@
   /* Entry animation for generated results ---------------------------------- */
 
   .rise-in {
-    animation: rise-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rise-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Cascade for lists of generated results — each child arrives in turn ---- */
+
+  .stagger-children > * {
+    animation: rise-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .stagger-children > *:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .stagger-children > *:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .stagger-children > *:nth-child(4) {
+    animation-delay: 165ms;
+  }
+  .stagger-children > *:nth-child(5) {
+    animation-delay: 220ms;
+  }
+  .stagger-children > *:nth-child(6) {
+    animation-delay: 275ms;
+  }
+  .stagger-children > *:nth-child(7) {
+    animation-delay: 330ms;
+  }
+  .stagger-children > *:nth-child(8) {
+    animation-delay: 385ms;
+  }
+  .stagger-children > *:nth-child(9) {
+    animation-delay: 440ms;
+  }
+  .stagger-children > *:nth-child(10) {
+    animation-delay: 495ms;
+  }
+  .stagger-children > *:nth-child(11) {
+    animation-delay: 550ms;
+  }
+  .stagger-children > *:nth-child(n + 12) {
+    animation-delay: 605ms;
   }
 
   /* Nav scroll -------------------------------------------------------------- */
@@ -540,11 +580,280 @@
 @keyframes rise-in {
   from {
     opacity: 0;
+    transform: translateY(14px) scale(0.99);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion system — scroll reveals, page transitions, and ambient signal life.
+   Reveal hiding only engages once JS adds .motion-ready to <html>, so the
+   page stays fully readable without JavaScript and before hydration.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  /* Scroll reveals — armed by <MotionProvider/>, staggered per batch.
+     Scoped to screen so unrevealed content never prints blank. ------------- */
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.motion-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html.motion-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Route transition — template.tsx remounts this wrapper per navigation --- */
+
+  .page-enter {
+    animation: page-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Primary button — glass sheen sweeps across on hover -------------------- */
+
+  .button-primary {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .button-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.38) 50%,
+      transparent 68%
+    );
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+
+  .button-primary:hover:not(:disabled)::before {
+    animation: button-sheen 850ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Board rows — a platform-edge light slides in along the left ------------ */
+
+  .board-row {
+    position: relative;
+  }
+
+  .board-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 2.5px;
+    border-radius: 999px;
+    background: var(--signal);
+    box-shadow: 0 0 12px rgba(62, 196, 130, 0.9);
+    opacity: 0;
+    transform: scaleY(0.3);
+    transition:
+      opacity 200ms ease,
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .board-row:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  /* Track divider — a headlight runs the line, lighting each sleeper ------- */
+
+  .track-divider {
+    position: relative;
+  }
+
+  .track-divider::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(140, 231, 182, 0.9) 50%,
+      transparent
+    );
+    background-size: 90px 100%;
+    background-repeat: no-repeat;
+    background-position-x: -90px;
+    mask-image: repeating-linear-gradient(
+      90deg,
+      black 0 20px,
+      transparent 20px 30px
+    );
+    animation: track-sweep 7s linear infinite;
+  }
+
+  /* Signal dots — live dots emit a radar ping in time with their pulse ----- */
+
+  .signal-dot {
+    position: relative;
+  }
+
+  .signal-dot--pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    animation: signal-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* Ambient glow — hero light breathes slowly ------------------------------ */
+
+  .breathe {
+    animation: breathe 10s ease-in-out infinite;
+  }
+
+  /* Nav underline — glides in when a page becomes active ------------------- */
+
+  .nav-underline {
+    animation: underline-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Mobile drawer ----------------------------------------------------------- */
+
+  .drawer-in {
+    animation: drawer-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .overlay-fade-in {
+    animation: fade-in 220ms ease both;
+  }
+
+  /* Backdrop scanline — a faint band drifts down the blueprint grid -------- */
+
+  .backdrop-scan {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 26vh;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(62, 196, 130, 0.035) 45%,
+      rgba(140, 231, 182, 0.06) 60%,
+      transparent
+    );
+    animation: backdrop-scan 16s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
     transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes button-sheen {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes track-sweep {
+  0% {
+    background-position-x: -90px;
+  }
+  60%,
+  100% {
+    background-position-x: calc(100% + 90px);
+  }
+}
+
+@keyframes signal-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  60%,
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18) translate(-4%, 3%);
+    opacity: 1;
+  }
+}
+
+@keyframes underline-in {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-scan {
+  0% {
+    transform: translateY(-30vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh);
+    opacity: 0;
   }
 }
 

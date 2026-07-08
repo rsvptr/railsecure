@@ -88,7 +88,7 @@ export function SiteHeader() {
                 {active ? (
                   <span
                     aria-hidden
-                    className="absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-signal shadow-[0_0_10px_rgba(62,196,130,0.9)]"
+                    className="nav-underline absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-signal shadow-[0_0_10px_rgba(62,196,130,0.9)]"
                   />
                 ) : null}
               </Link>
@@ -120,15 +120,15 @@ export function SiteHeader() {
             type="button"
             aria-hidden
             tabIndex={-1}
-            className="fixed inset-0 z-30 bg-bg/60 backdrop-blur-sm lg:hidden"
+            className="overlay-fade-in fixed inset-0 z-30 bg-bg/60 backdrop-blur-sm lg:hidden"
             onClick={() => setMenuOpen(false)}
           />
           <nav
             id="mobile-menu"
             aria-label="Primary"
-            className="absolute inset-x-0 top-full z-40 max-h-[70vh] overflow-y-auto border-b border-line bg-bg/95 backdrop-blur-xl lg:hidden"
+            className="drawer-in absolute inset-x-0 top-full z-40 max-h-[70vh] overflow-y-auto border-b border-line bg-bg/95 backdrop-blur-xl lg:hidden"
           >
-            <ul className="mx-auto grid w-full max-w-7xl gap-1 px-5 py-3 sm:px-8">
+            <ul className="stagger-children mx-auto grid w-full max-w-7xl gap-1 px-5 py-3 sm:px-8">
               {navItems.map((item) => {
                 const active = pathname === item.href;
 

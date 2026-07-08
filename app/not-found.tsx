@@ -5,11 +5,11 @@ import { modules } from "@/lib/content";
 export default function NotFound() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-8 px-5 py-20 sm:px-8">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3" data-reveal>
         <span aria-hidden className="signal-dot signal-dot--pulse text-red" />
         <span className="mono-label text-red">Signal check · 404</span>
       </div>
-      <div className="max-w-xl space-y-4">
+      <div className="max-w-xl space-y-4" data-reveal>
         <h1 className="text-balance font-display text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl">
           This line is not in service.
         </h1>
@@ -18,7 +18,7 @@ export default function NotFound() {
           lists every module that does.
         </p>
       </div>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3" data-reveal>
         <Link href="/" className="button-primary">
           <ArrowLeft className="h-4 w-4" />
           Back to the overview

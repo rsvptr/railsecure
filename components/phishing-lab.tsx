@@ -440,11 +440,11 @@ export function PhishingLab() {
                   </ul>
                 </div>
               </div>
-              <ResultActions text={analysisToMarkdown(analysis)} filename="email-analysis" />
+              <ResultActions text={analysisToMarkdown(analysis)} filename="phishing-email-analysis" />
               <FollowUpPanel
                 content={analysisToMarkdown(analysis)}
                 contextLabel="Pasted email analysis"
-                filename="email-analysis"
+                filename="phishing-email-analysis"
               />
             </div>
           ) : null}

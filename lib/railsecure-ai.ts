@@ -482,7 +482,9 @@ export async function generateQuiz(payload: unknown) {
     ),
     user: `Create ${numQuestions} quiz questions.`,
     model: ANTHROPIC_FAST_MODEL,
-    maxOutputTokens: 10000,
+    // Sized for the 12-question maximum: ~400 output tokens per question
+    // plus headroom, so a full quiz never trips the truncation retry.
+    maxOutputTokens: 12000,
     effort: "low",
   });
 }

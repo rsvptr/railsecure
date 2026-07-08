@@ -83,7 +83,7 @@ That mix is deliberate. The app helps someone move from awareness to triage to a
 | 02 Password Studio | `/passwords` | Generates passwords in the browser and checks password strength locally | Keeps sensitive password input off the backend |
 | 03 Incident Lab | `/incident-lab` | Generates realistic incident scenarios and evaluates response strategies | Supports drills and tabletop exercises |
 | 04 Playbooks | `/playbooks` | Builds scenario-specific playbooks and compares them against user drafts | Helps improve response quality and consistency |
-| 05 Knowledge Quiz | `/quiz` | Creates short multiple-choice awareness checks with per-answer review | Good for quick knowledge checks and workshop use |
+| 05 Knowledge Quiz | `/quiz` | Creates multiple-choice awareness checks of 2 to 12 questions with per-answer review | Good for quick knowledge checks and workshop use |
 | 06 Compliance Hub | `/compliance` | Answers scoped questions about controls, reporting, governance, and defensive tooling | Turns standards and obligations into practical guidance |
 | 07 Vulnerability Feed | `/vulnerabilities` | Pulls CVEs from NVD, supports filtering, and adds AI explanations | Makes vulnerability review more useful than a flat feed |
 | 08 Reference Library | `/references` | Curated standards and guidance library plus a scoped explainer assistant | Keeps official anchors close to the answer |
@@ -157,7 +157,7 @@ flowchart LR
 | Local-only password checks | Sensitive inputs do not need to leave the browser |
 | Dedicated NVD route | Vulnerability fetching and normalization stay separate from UI concerns |
 | Per-client rate limiting | The AI and CVE routes cap request bursts so a script cannot drain the API key |
-| Shared follow-up and export actions | Results can be copied, downloaded, simplified, or reframed quickly |
+| Shared follow-up and export actions | Results can be copied, downloaded as timestamped Markdown files, simplified, or reframed quickly |
 
 ## AI Workflow and Guardrails
 
@@ -235,7 +235,8 @@ The interface uses a control-room visual language built for the rail context:
 - **Signal palette.** One green accent carries the identity, with amber and red reserved for caution and severity, the same convention as rail signalling.
 - **Type.** Space Grotesk for display headings, IBM Plex Sans for body text, and IBM Plex Mono for labels, codes, and data. All three load through `next/font` and are self-hosted at build time.
 - **Motifs.** Modules are numbered lines (01 to 09) on a departure-board index, statuses render as glowing signal dots, and timelines run along a rail line with station nodes.
-- **States.** Skeleton loaders for the CVE feed and generation flows, entry animations on results, visible focus rings, a skip link, and reduced-motion support.
+- **Motion.** Animation is plain CSS plus one small observer component rather than an animation library. Sections stagger into view as they enter the viewport, and every page stays fully readable without JavaScript. Route changes share a page-enter fade. Smaller touches match the rail theme: radar pings on live signal dots, a headlight that runs along the track dividers, a breathing glow behind the hero, a faint scanline on the backdrop grid, and a sheen across primary buttons on hover. All of it respects `prefers-reduced-motion`, and reveal styles are scoped to screen media so print output is never hidden.
+- **States.** Skeleton loaders for the CVE feed and generation flows, focus-in entry animations on results (with cascading reveals on the CVE feed), visible focus rings, a skip link, and reduced-motion support.
 - **Responsive.** Layouts collapse to a single column on small screens, form controls stay at 16px to avoid iOS focus zoom, and the primary navigation becomes a hamburger drawer below the large breakpoint.
 
 ## Tech Stack
@@ -289,6 +290,8 @@ This page generates a realistic scenario as an incident briefing, then reviews a
 - recovery priorities
 - reporting considerations
 
+Both the briefing and the trainer review export as Markdown, and the review supports the same follow-up actions as the other modules, so drill material can go straight into a tabletop pack.
+
 ### 4. Playbooks
 
 The playbook builder uses a six-phase structure:
@@ -313,7 +316,7 @@ Users can compare their own draft against the generated playbook to find:
 
 The quiz module creates short multiple-choice checks with:
 
-- 2 to 6 questions
+- 2 to 12 questions
 - four answer options per question
 - immediate scoring, with each option marked correct or incorrect after submission
 - an explanation for every question
@@ -545,7 +548,7 @@ railsecure/
 | `lib/content.ts` | Static content, module options, references, incidents, and page copy |
 | `lib/schemas.ts` | Input and output schemas for AI actions |
 | `components/site-header.tsx` | Navigation with active-page indicators |
-| `components/result-actions.tsx` | Copy and download actions for generated content |
+| `components/result-actions.tsx` | Copy and download actions; downloads get per-module, timestamped filenames |
 | `components/follow-up-panel.tsx` | Rewrites and alternate views for an existing result |
 
 ## Implementation Notes
@@ -595,6 +598,16 @@ The NVD layer:
 - adds a timeout so requests do not hang indefinitely
 
 Descriptions from NVD can run past the CVE explainer's input limit, so the vulnerability feed trims a long summary before sending it for explanation.
+
+### Export naming
+
+Every module downloads results through the shared `ResultActions` component, and every file follows one naming pattern:
+
+```text
+railsecure-<content>-<yyyymmdd>-<hhmmss>.md
+```
+
+For example, `railsecure-incident-review-20260708-153045.md`. The stem identifies the module and result type. The stamp is local time down to the second, so repeated downloads never collide or pile up as `file (1).md` duplicates in a Downloads folder. After each download, the UI confirms the exact filename it saved.
 
 ### Password safety
 

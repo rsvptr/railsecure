@@ -190,7 +190,7 @@ export const FollowUpSchema = z.object({
 });
 
 export const QuizGenerateInputSchema = z.object({
-  numQuestions: z.number().int().min(2).max(6),
+  numQuestions: z.number().int().min(2).max(12),
 });
 
 export const QuizSchema = z.object({
@@ -212,7 +212,7 @@ export const QuizSchema = z.object({
       }),
     )
     .min(2)
-    .max(6),
+    .max(12),
 });
 
 export type AiAction = z.infer<typeof AiActionSchema>;
